@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>猜數字遊戲</title>
+  </head>
+  <body>
+    <h1>猜數字遊戲</h1>
+    <p>將隨機生成一個1~100的數，請你猜猜看。</p>
+    <input type="text" name="number" placeholder="請輸入數字" id="input" />
+    <button id="click1">猜</button>
+    <button id="click2">重新開始</button>
+    <div id="tips"></div>
+    <script>
+      // Math.floor為無條件捨去，因為會變最大99，故 + 1
+      let answer = Math.floor(Math.random() * 100) + 1;
+      let input = document.querySelector(`#input`);
+      let click1 = document.querySelector(`#click1`);
+      let click2 = document.querySelector(`#click2`);
+      let tips = document.querySelector(`#tips`);
+      let firstNum = 1;
+      let lastNum = 100;
+
+      click1.addEventListener("click", function () {
+        const inputNum = Number(input.value.trim());
+        if (Number.isNaN(inputNum)) {
+          alert(`請輸入數值`);
+          return;
+        } else if (!Number.isInteger(inputNum)) {
+          alert(`請輸入整數`);
+          return;
+        } else if (inputNum < firstNum || inputNum > lastNum) {
+          alert(`請輸入範圍內的數`);
+          return;
+        }
+
+        if (inputNum == answer) {
+          alert(`恭喜猜對!`);
+          reset();
+          return;
+        } else if (inputNum < answer) {
+          firstNum = inputNum;
+          input.value = ``;
+          tips.textContent = `介於${inputNum}和${lastNum}之間`;
+          return;
+        } else if (inputNum > answer) {
+          lastNum = inputNum;
+          input.value = ``;
+          tips.textContent = `介於${firstNum}和${inputNum}之間`;
+          return;
+        }
+      });
+
+      click2.addEventListener("click", function () {
+        reset();
+      });
+
+      function reset() {
+        answer = Math.floor(Math.random() * 100) + 1;
+        tips.textContent = ``;
+        firstNum = 1;
+        lastNum = 100;
+        input.value = ``;
+        return;
+      }
+    </script>
+  </body>
+</html>
